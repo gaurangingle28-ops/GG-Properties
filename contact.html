@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact – G&amp;G Properties</title>
+<meta name="description" content="Request a proposal from G&amp;G Properties for industrial warehouse, shed or commercial space.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%AD%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="index.html" aria-label="G&amp;G Properties home"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 19L20 6l15 13v15H5zM14 34V22h12v12"/></svg><span><b>G&amp;G PROPERTIES</b><small class="mono">Industrial Estates</small></span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+<nav class="mono" id="mainNav" aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a><a class="btn" href="contact.html">Request Proposal</a></nav>
+</div></header>
+<main id="top">
+<section id="contact" class="contact first"><div class="wrap">
+<div><div class="top mono">Contact</div><h1>Request a proposal</h1>
+<dl><dt class="mono">Phone / WhatsApp</dt><dd>+91 00000 00000</dd><dt class="mono">Email</dt><dd>info@gandgproperties.example</dd><dt class="mono">Office</dt><dd>Maharashtra, India</dd></dl></div>
+<form id="f">
+<label class="mono">Name<input name="name" required autocomplete="name"></label>
+<label class="mono">Company<input name="company" autocomplete="organization"></label>
+<label class="mono">Email<input type="email" name="email" required autocomplete="email"></label>
+<label class="mono">Phone or WhatsApp<input name="phone" autocomplete="tel"></label>
+<label class="mono">Space type<select name="type"><option>Industrial warehouse</option><option>Heavy shed</option><option>Commercial facility</option><option>Build-to-suit</option></select></label>
+<label class="mono">Lease or rent<select name="term"><option>Lease</option><option>Rent</option><option>Not sure yet</option></select></label>
+<label class="mono">Area (sq ft)<input name="area" inputmode="numeric"></label>
+<label class="mono">Location<input name="loc"></label>
+<label class="mono full">Requirements<textarea name="details"></textarea></label>
+<button class="btn" type="submit">Send request</button><p id="msg" role="status"></p>
+</form></div></section>
+</main>
+<footer><div class="wrap foot">
+<div><b>G&amp;G PROPERTIES</b><p>Industrial warehouses, heavy sheds and commercial leasing across India.</p></div>
+<div class="fl"><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+<div class="fr">© 2026 G&amp;G Properties.<br>All rights reserved.</div>
+</div></footer>
+<a class="wa" href="https://wa.me/910000000000" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.7 1.2 1.6 2 2.8 2.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4 0 .2 0 .8-.2 1.4z"/></svg></a>
+<script src="script.js"></script>
+</body>
+</html>
