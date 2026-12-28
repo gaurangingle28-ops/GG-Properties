@@ -1,0 +1,43 @@
+G&G PROPERTIES branding assets
+
+Files:
+- logo.jpg: complete company logo for website header and Google Organization schema
+- favicon.ico: browser tab icon
+- icon-16.png, icon-32.png, icon-48.png: browser favicon PNGs
+- icon-180.png: Apple touch icon
+- icon-192.png and icon-512.png: Android/PWA icon sizes
+
+Add these files to the ROOT of the GitHub Pages repository.
+
+Add inside the <head> section of EVERY HTML page:
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+
+Website header logo example:
+<a class="brand" href="index.html" aria-label="G&G Properties home">
+  <img src="logo.jpg" alt="G&G Properties - Warehouses, Sheds and Commercial Spaces">
+</a>
+
+Organization JSON-LD (add once on the homepage, inside <head>):
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "G&G PROPERTIES",
+  "url": "https://www.g-g-properties.com/",
+  "logo": "https://www.g-g-properties.com/logo.jpg",
+  "description": "Industrial warehouses, sheds and commercial spaces for lease in Chakan, Pune, India."
+}
+</script>
+
+Before publishing, verify the logo URL works after the image is uploaded.
+
+Optional CSS for the header logo (add to style.css and adjust dimensions to suit):
+.brand img {
+  display: block;
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+}
