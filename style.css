@@ -94,3 +94,19 @@ footer .foot{grid-template-columns:1fr}.fr{text-align:left}
 }
 @media (max-width:520px){.wrap{padding:0 20px}.btn{padding:14px 22px}.hero .cta .btn{flex:1 1 100%;text-align:center}.wa{width:56px;height:56px}.stats b{font-size:24px}}
 @media (min-width:961px){nav .btn{letter-spacing:0;text-transform:none;font-family:Archivo,sans-serif}}
+
+/* G&G PROPERTIES - New Company Logo */
+header .logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+header .logo img {
+  display: block;
+  width: 165px;
+  height: auto;
+  max-height: 75px;
+  object-fit: contain;
+}
+
