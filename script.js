@@ -96,3 +96,74 @@ if (menuButton && mainNav) {
   });
 
 }
+
+
+/* ==========================================
+   FEATURED PROPERTY IMAGE SLIDER
+   G&G PROPERTIES
+========================================== */
+
+const featuredWarehousePhotos = [
+  "images/warehouse/Warehouse-1.jpeg",
+  "images/warehouse/Warehouse-2.jpeg",
+  "images/warehouse/Warehouse-3.jpeg",
+  "images/warehouse/Warehouse-4.jpeg",
+  "images/warehouse/Warehouse-5.jpeg"
+];
+
+let featuredWarehouseIndex = 0;
+
+function selectFeaturedWarehouse(index) {
+
+  const image = document.getElementById(
+    "featuredWarehouseImage"
+  );
+
+  const count = document.getElementById(
+    "featuredWarehouseCount"
+  );
+
+  const dots = document.querySelectorAll(
+    "#featuredWarehouseDots .property-dot"
+  );
+
+  if (!image || !count) return;
+
+  featuredWarehouseIndex =
+    (index + featuredWarehousePhotos.length) %
+    featuredWarehousePhotos.length;
+
+  image.classList.add("fade-image");
+
+  const nextImage = new Image();
+
+  nextImage.onload = function() {
+    image.src = nextImage.src;
+    image.classList.remove("fade-image");
+  };
+
+  nextImage.onerror = function() {
+    image.classList.remove("fade-image");
+    console.error("Warehouse photograph failed to load.");
+  };
+
+  nextImage.src =
+    featuredWarehousePhotos[featuredWarehouseIndex];
+
+  count.textContent =
+    String(featuredWarehouseIndex + 1).padStart(2, "0") +
+    " / 05";
+
+  dots.forEach((dot, index) => {
+    dot.classList.toggle(
+      "active",
+      index === featuredWarehouseIndex
+    );
+  });
+}
+
+function moveFeaturedWarehouse(direction) {
+  selectFeaturedWarehouse(
+    featuredWarehouseIndex + direction
+  );
+}
