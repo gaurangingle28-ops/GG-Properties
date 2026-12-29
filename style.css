@@ -632,3 +632,26 @@ svg {
     height: 230px;
   }
 }
+
+/* FEATURED PROPERTY HEADING - CENTER ALIGNMENT */
+
+.featured-heading {
+  width: 100%;
+  text-align: center;
+  margin: 0 auto 40px;
+}
+
+.featured-heading h2 {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  text-align: center;
+
+  font-family: "Archivo", sans-serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #172331;
+}
