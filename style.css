@@ -597,3 +597,38 @@ svg {
     font-size: 22px;
   }
 }
+/* PORTFOLIO - REAL PROPERTY PHOTOGRAPHS */
+
+.port {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pc {
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.pc img {
+  display: block;
+  width: 100%;
+  height: 245px;
+  object-fit: cover;
+  background: #111820;
+}
+
+.pc div {
+  padding: 24px 26px 28px;
+}
+
+@media (max-width: 960px) {
+  .port {
+    grid-template-columns: 1fr;
+  }
+
+  .pc img {
+    height: 230px;
+  }
+}
