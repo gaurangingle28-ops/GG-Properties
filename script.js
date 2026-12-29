@@ -98,9 +98,11 @@ if (menuButton && mainNav) {
 }
 
 
+
 /* ==========================================
    FEATURED PROPERTY IMAGE SLIDER
    G&G PROPERTIES
+   Automatic slide every 4 seconds
 ========================================== */
 
 const featuredWarehousePhotos = [
@@ -112,17 +114,11 @@ const featuredWarehousePhotos = [
 ];
 
 let featuredWarehouseIndex = 0;
+let featuredWarehouseTimer = null;
 
 function selectFeaturedWarehouse(index) {
-
-  const image = document.getElementById(
-    "featuredWarehouseImage"
-  );
-
-  const count = document.getElementById(
-    "featuredWarehouseCount"
-  );
-
+  const image = document.getElementById("featuredWarehouseImage");
+  const count = document.getElementById("featuredWarehouseCount");
   const dots = document.querySelectorAll(
     "#featuredWarehouseDots .property-dot"
   );
@@ -137,33 +133,54 @@ function selectFeaturedWarehouse(index) {
 
   const nextImage = new Image();
 
-  nextImage.onload = function() {
+  nextImage.onload = function () {
     image.src = nextImage.src;
     image.classList.remove("fade-image");
   };
 
-  nextImage.onerror = function() {
+  nextImage.onerror = function () {
     image.classList.remove("fade-image");
-    console.error("Warehouse photograph failed to load.");
+    console.error("Could not load:", featuredWarehousePhotos[featuredWarehouseIndex]);
   };
 
-  nextImage.src =
-    featuredWarehousePhotos[featuredWarehouseIndex];
+  nextImage.src = featuredWarehousePhotos[featuredWarehouseIndex];
 
   count.textContent =
-    String(featuredWarehouseIndex + 1).padStart(2, "0") +
-    " / 05";
+    String(featuredWarehouseIndex + 1).padStart(2, "0") + " / 05";
 
-  dots.forEach((dot, index) => {
-    dot.classList.toggle(
-      "active",
-      index === featuredWarehouseIndex
-    );
+  dots.forEach((dot, dotIndex) => {
+    dot.classList.toggle("active", dotIndex === featuredWarehouseIndex);
   });
+
+  // Restart the automatic timer after manual navigation
+  startFeaturedWarehouseSlideshow();
 }
 
 function moveFeaturedWarehouse(direction) {
-  selectFeaturedWarehouse(
-    featuredWarehouseIndex + direction
-  );
+  selectFeaturedWarehouse(featuredWarehouseIndex + direction);
 }
+
+// Automatically change image every 4 seconds
+function startFeaturedWarehouseSlideshow() {
+  clearInterval(featuredWarehouseTimer);
+
+  featuredWarehouseTimer = setInterval(function () {
+    selectFeaturedWarehouse(featuredWarehouseIndex + 1);
+  }, 4000);
+}
+
+// Start slideshow when the page is ready
+document.addEventListener("DOMContentLoaded", function () {
+  const image = document.getElementById("featuredWarehouseImage");
+
+  if (!image) return;
+
+  // Preload all five photos for smoother transitions
+  featuredWarehousePhotos.forEach(function (photo) {
+    const preload = new Image();
+    preload.src = photo;
+  });
+
+  // Start automatic slideshow
+  startFeaturedWarehouseSlideshow();
+});
