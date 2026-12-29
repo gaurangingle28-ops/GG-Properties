@@ -104,11 +104,11 @@ if (menuButton && mainNav) {
 ========================================== */
 
 const featuredWarehousePhotos = [
-  "images/warehouse/Warehouse-1.jpeg",
-  "images/warehouse/Warehouse-2.jpeg",
-  "images/warehouse/Warehouse-3.jpeg",
-  "images/warehouse/Warehouse-4.jpeg",
-  "images/warehouse/Warehouse-5.jpeg"
+  "Warehouse-1.jpeg",
+  "Warehouse-2.jpeg",
+  "Warehouse-3.jpeg",
+  "Warehouse-4.jpeg",
+  "Warehouse-5.jpeg"
 ];
 
 let featuredWarehouseIndex = 0;
