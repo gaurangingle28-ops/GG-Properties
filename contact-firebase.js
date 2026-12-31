@@ -81,12 +81,13 @@ if (form && message) {
       }, 6000);
 
     } catch (error) {
-      console.error("Firebase submission error:", error);
+  console.error("Firebase submission error:", error);
 
-      message.className = "form-status error";
-      message.textContent =
-        "Unable to submit your enquiry. Please check your connection and try again.";
-    } finally {
+  message.className = "form-status error";
+  message.textContent =
+    "Submission failed: " +
+    (error.code || error.message || "Unknown error");
+} finally {
       if (button) {
         button.disabled = false;
         button.textContent = originalText;
