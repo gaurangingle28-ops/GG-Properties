@@ -144,3 +144,78 @@ document.addEventListener("DOMContentLoaded", function () {
   // Start automatic slideshow
   startFeaturedWarehouseSlideshow();
 });
+
+/* =================================
+   RENTAL IMAGE FULLSCREEN VIEWER
+================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const warehouseImage = document.getElementById("featuredWarehouseImage");
+  const viewer = document.getElementById("rentalImageViewer");
+  const expandedImage = document.getElementById("rentalExpandedImage");
+  const closeButton = document.getElementById("closeRentalViewer");
+
+  if (!warehouseImage || !viewer || !expandedImage || !closeButton) return;
+
+  function openRentalViewer() {
+    expandedImage.src = warehouseImage.src;
+
+    viewer.classList.add("active");
+    viewer.setAttribute("aria-hidden", "false");
+
+    // Pause slideshow while image is enlarged
+    clearInterval(featuredWarehouseTimer);
+
+    document.body.style.overflow = "hidden";
+    closeButton.focus();
+  }
+
+  function closeRentalViewerWindow() {
+    viewer.classList.remove("active");
+    viewer.setAttribute("aria-hidden", "true");
+
+    expandedImage.src = "";
+
+    document.body.style.overflow = "";
+
+    // Resume automatic slideshow
+    startFeaturedWarehouseSlideshow();
+
+    warehouseImage.focus();
+  }
+
+  warehouseImage.setAttribute("tabindex", "0");
+  warehouseImage.setAttribute("role", "button");
+  warehouseImage.setAttribute("aria-label", "Enlarge warehouse image");
+
+  warehouseImage.addEventListener("click", openRentalViewer);
+
+  warehouseImage.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openRentalViewer();
+    }
+  });
+
+  closeButton.addEventListener("click", closeRentalViewerWindow);
+
+  // Close when clicking outside the enlarged image
+  viewer.addEventListener("click", function (event) {
+    if (event.target === viewer) {
+      closeRentalViewerWindow();
+    }
+  });
+
+  // Close using Escape key
+  document.addEventListener("keydown", function (event) {
+    if (
+      event.key === "Escape" &&
+      viewer.classList.contains("active")
+    ) {
+      closeRentalViewerWindow();
+    }
+  });
+
+});
+
