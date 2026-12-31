@@ -1,5 +1,6 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
 import {
   getFirestore,
   collection,
@@ -20,30 +21,32 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 export async function submitEnquiry(data) {
-  const allowedSources = ["homepage", "portfolio", "contact"];
 
   const enquiry = {
     name: String(data.name || "").trim(),
+    company: String(data.company || "").trim(),
     email: String(data.email || "").trim(),
     phone: String(data.phone || "").trim(),
+    requirement: String(data.requirement || "").trim(),
+    areaRequired: String(data.areaRequired || "").trim(),
+    location: String(data.location || "").trim(),
+    leaseDuration: String(data.leaseDuration || "").trim(),
+    message: String(data.message || "").trim(),
     source: data.source,
     createdAt: serverTimestamp()
   };
 
-  if (data.source && allowedSources.includes(data.source) === false) {
-    throw new Error("Invalid enquiry source.");
+  if (
+    enquiry.name.length < 2 ||
+    !enquiry.email ||
+    !enquiry.phone ||
+    !["homepage", "portfolio", "contact"].includes(enquiry.source)
+  ) {
+    throw new Error("Please enter valid enquiry details.");
   }
 
-  if (data.company) enquiry.company = String(data.company).trim();
-  if (data.requirement) enquiry.requirement = String(data.requirement).trim();
-  if (data.areaRequired) enquiry.areaRequired = String(data.areaRequired).trim();
-  if (data.location) enquiry.location = String(data.location).trim();
-  if (data.leaseDuration) enquiry.leaseDuration = String(data.leaseDuration).trim();
-  if (data.message) enquiry.message = String(data.message).trim();
-
-  if (enquiry.name.length < 2 || !enquiry.email || !enquiry.phone) {
-    throw new Error("Please enter your name, email and phone number.");
-  }
-
-  return await addDoc(collection(db, "enquiries"), enquiry);
+  return await addDoc(
+    collection(db, "enquiries"),
+    enquiry
+  );
 }
