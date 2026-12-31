@@ -39,10 +39,8 @@ export async function submitEnquiry(data) {
     createdAt: serverTimestamp()
   };
 
-  const areaNumber = Number(
-    enquiry.areaRequired.replace(/,/g, "")
-  );
-
+const areaNumber = Number(enquiry.areaRequired);
+  
   if (
     enquiry.name.length < 2 ||
     enquiry.name.length > 100 ||
