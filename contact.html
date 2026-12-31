@@ -116,19 +116,22 @@
 
 
 
+
 <label class="mono">
   Area (sq ft) *
   <input
-    type="text"
+    type="number"
     name="areaRequired"
     required
+    min="1"
+    max="100000000"
+    step="1"
     inputmode="numeric"
-    maxlength="12"
-    pattern="[1-9][0-9]*|[1-9][0-9]{0,2}(,[0-9]{2,3})+"
-    placeholder="Enter required area (e.g. 20,000)"
-    title="Enter a valid area, e.g. 10000 or 10,000."
+    placeholder="Enter required area (e.g. 20000)"
+    title="Enter numbers only, without commas."
   >
 </label>
+
 
 
 
