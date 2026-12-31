@@ -31,7 +31,7 @@ export async function submitEnquiry(data) {
     email: clean(data.email),
     phone: clean(data.phone),
     requirement: clean(data.requirement),
-    areaRequired: clean(data.areaRequired).replace(/,/g, ""),
+    areaRequired: clean(data.areaRequired),
     location: clean(data.location),
     leaseDuration: clean(data.leaseDuration),
     message: clean(data.message),
