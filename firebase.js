@@ -58,7 +58,7 @@ const areaNumber = Number(enquiry.areaRequired);
       "Build-to-suit"
     ].includes(enquiry.requirement) ||
     !["Lease", "Rent", "Not sure yet"].includes(enquiry.leaseDuration) ||
-    !/^[1-9][0-9]*$|^[1-9][0-9]{0,2}(,[0-9]{2,3})+$/.test(enquiry.areaRequired) ||
+    !/^[1-9][0-9]*$/.test(enquiry.areaRequired) ||
     !Number.isSafeInteger(areaNumber) ||
     areaNumber > 100000000 ||
     enquiry.location.length < 2 ||
