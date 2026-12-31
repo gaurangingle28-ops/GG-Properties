@@ -1,11 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Contact – G&amp;G Properties</title>
-<meta name="description" content="Request a proposal from G&amp;G Properties for industrial warehouse, shed or commercial space.">
+<title>Contact – G&G Properties</title>
+<meta name="description" content="Request a proposal from G&G Properties for industrial warehouse, shed or commercial space.">
 
-<!-- G&G PROPERTIES FAVICON -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -14,18 +14,19 @@
 <link rel="apple-touch-icon" href="/icon-180.png">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
 <header>
   <div class="wrap">
 
     <a class="logo" href="index.html" aria-label="G&G Properties home">
-      <img
-        src="/logo.jpg"
-        alt="G&G PROPERTIES - Industrial Warehouses and Sheds"
-      >
+      <img src="/logo.jpg" alt="G&G PROPERTIES">
     </a>
 
     <button
@@ -42,41 +43,129 @@
     </button>
 
     <nav class="mono" id="mainNav" aria-label="Main navigation">
-
       <a href="index.html">Home</a>
       <a href="services.html">Services</a>
       <a href="portfolio.html">Portfolio</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
-
       <a class="btn" href="contact.html">Request Proposal</a>
-
     </nav>
 
   </div>
 </header>
+
 <main id="top">
-<section id="contact" class="contact first"><div class="wrap">
-<div><div class="top mono">Contact</div><h1>Request a proposal</h1>
-<dl><dt class="mono">Email</dt><dd>gginfrastructure21@gmail.com</dd><dt class="mono">Office</dt><dd>Chakan-MIDC, Maharashtra, India</dd></dl></div>
+
+<section id="contact" class="contact first">
+<div class="wrap">
+
+<div>
+  <div class="top mono">Contact</div>
+  <h1>Request a proposal</h1>
+
+  <dl>
+    <dt class="mono">Email</dt>
+    <dd>gginfrastructure21@gmail.com</dd>
+
+    <dt class="mono">Office</dt>
+    <dd>Chakan-MIDC, Maharashtra, India</dd>
+  </dl>
+</div>
+
 <form id="f">
-<label class="mono">Name<input name="name" required autocomplete="name"></label>
-<label class="mono">Company<input name="company" autocomplete="organization"></label>
-<label class="mono">Email<input type="email" name="email" required autocomplete="email"></label>
-<label class="mono">Phone or WhatsApp<input name="phone" autocomplete="tel"></label>
-<label class="mono">Space type<select name="type"><option>Industrial warehouse</option><option>Heavy shed</option><option>Commercial facility</option><option>Build-to-suit</option></select></label>
-<label class="mono">Lease or rent<select name="term"><option>Lease</option><option>Rent</option><option>Not sure yet</option></select></label>
-<label class="mono">Area (sq ft)<input name="area" inputmode="numeric"></label>
-<label class="mono">Location<input name="loc"></label>
-<label class="mono full">Requirements<textarea name="details"></textarea></label>
-<button class="btn" type="submit">Send request</button><p id="msg" role="status"></p>
-</form></div></section>
+
+  <label class="mono">
+    Name
+    <input name="name" required autocomplete="name">
+  </label>
+
+  <label class="mono">
+    Company
+    <input name="company" autocomplete="organization">
+  </label>
+
+  <label class="mono">
+    Email
+    <input type="email" name="email" required autocomplete="email">
+  </label>
+
+  <label class="mono">
+    Phone or WhatsApp
+    <input type="tel" name="phone" required autocomplete="tel">
+  </label>
+
+  <label class="mono">
+    Space type
+    <select name="requirement">
+      <option>Industrial warehouse</option>
+      <option>Heavy shed</option>
+      <option>Commercial facility</option>
+      <option>Build-to-suit</option>
+    </select>
+  </label>
+
+  <label class="mono">
+    Lease or rent
+    <select name="leaseDuration">
+      <option>Lease</option>
+      <option>Rent</option>
+      <option>Not sure yet</option>
+    </select>
+  </label>
+
+  <label class="mono">
+    Area (sq ft)
+    <input name="areaRequired" inputmode="numeric">
+  </label>
+
+  <label class="mono">
+    Location
+    <input name="location">
+  </label>
+
+  <label class="mono full">
+    Requirements
+    <textarea name="message"></textarea>
+  </label>
+
+  <button class="btn" type="submit">
+    Send request
+  </button>
+
+  <p id="msg" class="form-status" role="status" aria-live="polite"></p>
+
+</form>
+
+</div>
+</section>
+
 </main>
-<footer><div class="wrap foot">
-<div><b>G&G PROPERTIES</b><p>Industrial Warehouses, heavy Sheds and Commercial leasing and renting across Chakan-MIDC, Pune, Maharashtra, India.</p></div>
-<div class="fl"><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
-<div class="fr">© 2026 G&amp;G Properties.<br>All rights reserved.</div>
-</div></footer>
+
+<footer>
+<div class="wrap foot">
+
+  <div>
+    <b>G&G PROPERTIES</b>
+    <p>Industrial Warehouses, heavy Sheds and Commercial leasing and renting across Chakan-MIDC, Pune, Maharashtra, India.</p>
+  </div>
+
+  <div class="fl">
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="fr">
+    © 2026 G&G Properties.<br>
+    All rights reserved.
+  </div>
+
+</div>
+</footer>
+
 <script src="script.js"></script>
+<script type="module" src="contact-firebase.js"></script>
+
 </body>
 </html>
