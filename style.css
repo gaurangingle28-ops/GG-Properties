@@ -655,3 +655,35 @@ svg {
   text-transform: uppercase;
   color: #172331;
 }
+
+
+/* FIREBASE ENQUIRY FORM STATUS */
+.form-status {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status.success {
+  color: #15803d;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+}
+
+.form-status.error {
+  color: #b91c1c;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+}
+
+form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
