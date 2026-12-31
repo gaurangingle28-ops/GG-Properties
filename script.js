@@ -2,47 +2,7 @@
    G&G PROPERTIES - WEBSITE JAVASCRIPT
 ========================================== */
 
-/* CONTACT FORM */
-var form = document.getElementById("f");
-
-if (form) {
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    var data = new FormData(form);
-
-    var fields = [
-      ["Name", "name"],
-      ["Company", "company"],
-      ["Email", "email"],
-      ["Phone", "phone"],
-      ["Space type", "type"],
-      ["Lease or rent", "term"],
-      ["Area (sq ft)", "area"],
-      ["Location", "loc"],
-      ["Requirements", "details"]
-    ];
-
-    var body = fields.map(function (field) {
-      return field[0] + ": " + (data.get(field[1]) || "-");
-    }).join("\n");
-
-    var message = document.getElementById("msg");
-
-    if (message) {
-      message.textContent =
-        "Opening your email application to send the request...";
-    }
-
-    var subject = "Proposal request - " + data.get("type");
-
-    window.location.href =
-      "mailto:gginfrastructure21@gmail.com?subject=" +
-      encodeURIComponent(subject) +
-      "&body=" +
-      encodeURIComponent(body);
-  });
-}
+/* Contact form submission is handled by contact-firebase.js. */
 
 /* MOBILE HAMBURGER MENU */
 var menuButton = document.getElementById("menuBtn");
