@@ -633,6 +633,46 @@ svg {
   }
 }
 
+/* ==========================================
+   FIREBASE ENQUIRY SUCCESS AND ERROR MESSAGE
+========================================== */
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status.success {
+  display: block;
+  color: #15803d;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  padding: 15px 18px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.form-status.error {
+  display: block;
+  color: #b91c1c;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  padding: 15px 18px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
 /* FEATURED PROPERTY HEADING - CENTER ALIGNMENT */
 
 .featured-heading {
